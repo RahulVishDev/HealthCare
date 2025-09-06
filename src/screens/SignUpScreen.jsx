@@ -93,6 +93,8 @@ const SignUpScreen = () => {
         );
         login(userCredential.user);
       } catch (error) {
+        // Log the full error for debugging
+        console.log('SignUp Error:', error);
         let message = 'Something went wrong. Please try again.';
         switch (error?.code) {
           case 'auth/email-already-in-use':
@@ -103,6 +105,12 @@ const SignUpScreen = () => {
             break;
           case 'auth/weak-password':
             message = 'Password should be at least 6 characters.';
+            break;
+          default:
+            // Show the actual error code and message for unknown errors
+            if (error?.code || error?.message) {
+              message = `Error: ${error.code || ''} ${error.message || ''}`;
+            }
             break;
         }
         Alert.alert('Sign Up failed', message);

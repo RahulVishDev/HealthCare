@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigation } from '@react-navigation/native';
 import {
   View,
   Text,
@@ -7,25 +8,31 @@ import {
   ScrollView,
   Image,
 } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Feather from 'react-native-vector-icons/Feather';
 import { moderateScale, scale, verticalScale } from 'react-native-size-matters';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const HomeScreen = () => {
+  const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity>
-          <Feather name="menu" size={moderateScale(24)} color="#000" />
-        </TouchableOpacity>
-        <Image
-          source={{
-            uri: 'https://cdn-icons-png.flaticon.com/512/2966/2966327.png',
-          }}
-          style={styles.logo}
-        />
+        {/* Burger Bar Icon */}
+        <View style={{ width: 33, height: 33, justifyContent: 'center', alignItems: 'center', marginLeft: 6 }}>
+          <View style={{ width: 33, height: 5, backgroundColor: '#000', borderRadius: 2 }} />
+          <View style={{ width: 33, height: 5, backgroundColor: '#000', borderRadius: 2, marginVertical: 6 }} />
+          <View style={{ width: 33, height: 5, backgroundColor: '#000', borderRadius: 2 }} />
+        </View>
+        {/* Preview Logo */}
+        <View style={{ flex: 1, alignItems: 'center' }}>
+          <FastImage
+            source={require('../assets/images/preview.png')}
+            style={{ width: 47, height: 42,right:120, resizeMode: 'contain' }}
+          />
+        </View>
         <TouchableOpacity>
           <Ionicons name="mic-outline" size={moderateScale(24)} color="#000" />
         </TouchableOpacity>
@@ -34,36 +41,23 @@ const HomeScreen = () => {
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Buttons Row */}
         <View style={styles.row}>
-          <TouchableOpacity style={styles.card}>
-            <Ionicons
-              name="help-circle-outline"
-              size={moderateScale(20)}
-              color="#000"
-            />
-            <Text style={styles.cardText}>Questions</Text>
+          <TouchableOpacity style={styles.featureCard}>
+            <Text style={styles.featureCardText}>Questions</Text>
+            <FastImage source={require('../assets/images/QuestionPng.png')} style={styles.featureCardIcon} />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.card}>
-            <Feather name="calendar" size={moderateScale(20)} color="#000" />
-            <Text style={styles.cardText}>Reminders</Text>
+          <TouchableOpacity style={styles.featureCard}>
+            <Text style={styles.featureCardText}>Reminders</Text>
+            <FastImage source={require('../assets/images/reminder.png')} style={styles.featureCardIcon} />
           </TouchableOpacity>
         </View>
-
         <View style={styles.row}>
-          <TouchableOpacity style={styles.card}>
-            <Ionicons
-              name="chatbubble-ellipses-outline"
-              size={moderateScale(20)}
-              color="#000"
-            />
-            <Text style={styles.cardText}>Messages</Text>
+          <TouchableOpacity style={styles.featureCard}>
+            <Text style={styles.featureCardText}>Messages</Text>
+            <FastImage source={require('../assets/images/messageLink.png')} style={styles.featureCardIcon} />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.card}>
-            <Ionicons
-              name="calendar-outline"
-              size={moderateScale(20)}
-              color="#000"
-            />
-            <Text style={styles.cardText}>Calendar</Text>
+          <TouchableOpacity style={styles.featureCard}>
+            <Text style={styles.featureCardText}>Calendar</Text>
+            <FastImage source={require('../assets/images/calender_image.png')} style={styles.featureCardIcon} />
           </TouchableOpacity>
         </View>
 
@@ -101,7 +95,7 @@ const HomeScreen = () => {
         <View style={[styles.infoBox, { backgroundColor: '#E6D8FF' }]}>
           <Text style={styles.bigOffer}>UPTO{'\n'}80 %</Text>
           <Text style={styles.offerDesc}>offer{'\n'}On Health Products</Text>
-          <TouchableOpacity style={styles.shopBtn}>
+          <TouchableOpacity style={styles.shopBtn} onPress={() => navigation.navigate('ShopNow')}>
             <Text style={styles.shopBtnText}>SHOP NOW</Text>
           </TouchableOpacity>
           <Image
@@ -127,8 +121,8 @@ const styles = StyleSheet.create({
     padding: moderateScale(12),
   },
   logo: {
-    width: scale(40),
-    height: scale(40),
+    width: 33,
+    height: 33,
     resizeMode: 'contain',
   },
   row: {
@@ -137,18 +131,34 @@ const styles = StyleSheet.create({
     marginHorizontal: moderateScale(12),
     marginBottom: verticalScale(12),
   },
-  card: {
-    flex: 1,
-    backgroundColor: '#F7F7F7',
-    borderRadius: moderateScale(12),
-    padding: moderateScale(15),
+  featureCard: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: scale(5),
+    justifyContent: 'space-between',
+    width: 177,
+    height: 52,
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#6C6060',
+    paddingHorizontal: 16,
+    marginHorizontal: 4,
+    marginBottom: 8,
+    shadowColor: '#000',
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
-  cardText: {
-    marginTop: verticalScale(5),
-    fontSize: moderateScale(12),
-    fontWeight: '500',
+  featureCardText: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#6C6060',
+  },
+  featureCardIcon: {
+    width: 32,
+    height: 32,
+    resizeMode: 'contain',
+    marginLeft: 8,
   },
   section: {
     paddingHorizontal: moderateScale(15),

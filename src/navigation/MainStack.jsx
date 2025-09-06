@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
 import BottomTabs from './BottomTabs';
+import ShopNow from '../screens/ShopNow';
 
 import { StatusBar, View } from 'react-native';
 
@@ -16,6 +18,7 @@ const MainStack = () => {
       /> */}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="MainTabs" component={BottomTabs} />
+        <Stack.Screen name="ShopNow" component={ShopNow} />
       </Stack.Navigator>
     </>
   );
